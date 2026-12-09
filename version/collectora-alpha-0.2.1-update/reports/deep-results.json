@@ -1,0 +1,23 @@
+{
+  "results": [
+    "CSV mapping UI has all source fields",
+    "CSV import preview",
+    "CSV mapped import persisted server-side",
+    "Simulated bulk importer removed",
+    "Archived field absent from item editor",
+    "Editing preserves archived checkbox",
+    "Inherited cover format persists",
+    "Actual JSON restore round trip",
+    "Actual ZIP restore round trip",
+    "Mobile sidebar hidden initially",
+    "Mobile menu opens",
+    "Mobile navigation closes drawer",
+    "TOTP activation creates eight recovery codes",
+    "Replayed TOTP denied at login",
+    "Recovery code login works",
+    "Used recovery code rejected",
+    "Authenticated TOTP disable",
+    "No deep-test browser errors: "
+  ],
+  "errors": []
+}

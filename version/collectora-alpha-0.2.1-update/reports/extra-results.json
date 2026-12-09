@@ -1,0 +1,9 @@
+[
+  "Builder exposes standard field visibility",
+  "Hidden standard field persisted",
+  "Hidden standard field absent in editor",
+  "Type template imported into MySQL",
+  "Type migration preserves archived metadata and snapshot",
+  "Hero selected server-side from persisted objects",
+  "Invalid standard-field configuration rejected"
+]

@@ -1,0 +1,14 @@
+PASS TMDB encoded query and bearer header
+PASS TMDB result mapping excludes people
+PASS TMDB URL lookup
+PASS Discogs barcode authentication
+PASS Discogs result mapping
+PASS RAWG game mapping
+PASS Google Books ISBN query
+PASS Open Library URL lookup
+PASS XPath text and relative image mapping
+PASS Unsafe provider URL rejected: http://example.org
+PASS Unsafe provider URL rejected: https://127.0.0.1/
+PASS Unsafe provider URL rejected: https://user:pass@example.org/
+PASS Unsafe provider URL rejected: https://example.org:8443/
+13 provider fixture tests passed (no live external requests)

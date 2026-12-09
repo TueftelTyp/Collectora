@@ -1,0 +1,24 @@
+{
+  "results": [
+    "Provider credentials and XPath definition persist",
+    "Credentials never returned by settings endpoint",
+    "Header injection in provider token rejected",
+    "System backup requires password reauthentication",
+    "Full backup includes all users and workspaces",
+    "Full backup includes TOTP secret and recovery hashes",
+    "Non-superadmin cannot export system credentials",
+    "System backup referential validation",
+    "Dangling backup account rejected",
+    "System restore requires explicit RESTORE confirmation",
+    "Actual full system restore completes",
+    "System restore invalidates other sessions",
+    "Restored TOTP recovery login works",
+    "System restore removes accounts created after snapshot",
+    "Full system ZIP validates with checksum",
+    "Actual full system ZIP restore and login",
+    "Provider credentials can be cleared",
+    "Private pre-restore safety backup written",
+    "No system-test browser errors: "
+  ],
+  "errors": []
+}

@@ -1,0 +1,18 @@
+
+
+
+
+Bitte möglich machen, dass man einen Scraper auch via .json hinzufügen kann. wie bei koillection.
+Das massenhafte scrapen verbessern.
+Scrapen direkt im Element sollte möglich sein.
+"Metadaten vergleichen" tut scheinbar nichts.
+"Bearbeiten" "Metadaten vergleichen" "Cover wählen" "Löschen" und 
+"Coverdarstellung anpassen" sollte in ein Dropdown 3-Punkt-Menü" wandern, da es mit dem Objekt selbst nichts zu tun hat - das Menü könnte z.B. recht im unteren Rand zu finden sein.
+"Verleihen" sollte nur erscheinen, wenn  auch "Ausleihen" gewählt wurde.
+
+Fehlermeldungen im Oberen Bilschirm, von Menu bis rechter Rand.
+"Quelle" nicht den gesamten Link anzeigen, sondern nur einen Button, welcher zur Quelle zeigt.
+
+Zustand "Sehr gut" wird in der Oberfläche als "vg" dargestellt!?
+
+Hintergrundbild wird nicht eingesetzt.

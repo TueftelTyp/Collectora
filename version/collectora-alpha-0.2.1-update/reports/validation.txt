@@ -1,0 +1,17 @@
+PASS Valid state
+PASS Reject hierarchy cycle
+PASS Reject orphan item
+PASS Reject duplicate IDs
+PASS Reject script image
+PASS Reject prototype pollution
+PASS Reject reserved field
+PASS Reject fractional quantity
+PASS Reject negative price
+PASS Reject invalid cover ratio
+PASS RFC 6238 vector
+PASS TOTP accepts valid code
+PASS TOTP rejects replay
+PASS Reject image URL credentials
+PASS Reject embedded SVG
+PASS Accept HTTPS image
+16 tests passed

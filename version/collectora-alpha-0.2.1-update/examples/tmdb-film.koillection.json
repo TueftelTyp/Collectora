@@ -1,0 +1,62 @@
+{
+  "name": "TMDb Film",
+  "namePath": "#//h2//a/text()#",
+  "imagePath": "#//div[contains(@class,'image_content')]//img/@src#",
+  "urlPattern": "https\\://www\\.themoviedb.org/movie/",
+  "dataPaths": [
+    {
+      "name": "Jahr",
+      "path": "#//span[contains(@class,'release')]//text()#",
+      "type": "text",
+      "position": 1
+    },
+    {
+      "name": "Laufzeit",
+      "path": "#//span[contains(@class,'runtime')]//text()#",
+      "type": "text",
+      "position": 2
+    },
+    {
+      "name": "Bewertung",
+      "path": "#//div[contains(@class,'user_score')]//text()#",
+      "type": "text",
+      "position": 3
+    },
+    {
+      "name": "Genre",
+      "path": "#//span[contains(@class,'genres')]//a/text()#",
+      "type": "list",
+      "position": 4
+    },
+    {
+      "name": "Regisseur",
+      "path": "#//ol[contains(@class,'people')]//p//a/text()#",
+      "type": "list",
+      "position": 5
+    },
+    {
+      "name": "Schauspieler",
+      "path": "#//ol[contains(@class,'people scroller')]//p//a/text()#",
+      "type": "list",
+      "position": 6
+    },
+    {
+      "name": "Originaltitel",
+      "path": "#//section[contains(@class,'facts')]//strong[contains(.,'Originaltitel')]/following-sibling::text()#",
+      "type": "text",
+      "position": 7
+    },
+    {
+      "name": "Handlung",
+      "path": "#//div[contains(@class,'overview')]//p//text()#",
+      "type": "text",
+      "position": 8
+    },
+    {
+      "name": "Tagline",
+      "path": "#//h3[contains(@class,'tagline')]//text()#",
+      "type": "text",
+      "position": 9
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "Invalid JSON reported visibly",
+    "Invalid XPath rejected on server",
+    "Off-prefix scrape URL rejected before request",
+    "Protected item diff has no preselected overwrite",
+    "Cancellation aborts active browser request without inserting result",
+    "Single candidates preselected",
+    "User selection stored independently of redraw",
+    "Redraw preserves user selection",
+    "Viewer cannot import scraper definitions"
+  ]
+}

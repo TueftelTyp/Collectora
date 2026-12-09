@@ -1,0 +1,131 @@
+{
+  "version": "0.2.1",
+  "php": "8.3.37",
+  "driver": "mysql",
+  "tests": [
+    {
+      "test": "DocumentRoot ist public",
+      "status": "pass"
+    },
+    {
+      "test": "App ausserhalb DocumentRoot",
+      "status": "pass"
+    },
+    {
+      "test": "Konfigurationsordner beschreibbar",
+      "status": "pass"
+    },
+    {
+      "test": "Dateiintegritaet",
+      "status": "pass"
+    },
+    {
+      "test": "Schema-Version 0.2.0",
+      "status": "pass"
+    },
+    {
+      "test": "PHP >= 8.3",
+      "status": "pass"
+    },
+    {
+      "test": "PDO MySQL",
+      "status": "pass"
+    },
+    {
+      "test": "Datenbankverbindung",
+      "status": "pass"
+    },
+    {
+      "test": "Schema ct_users",
+      "status": "pass"
+    },
+    {
+      "test": "Schema ct_collections",
+      "status": "pass"
+    },
+    {
+      "test": "Schema ct_items",
+      "status": "pass"
+    },
+    {
+      "test": "JSON",
+      "status": "pass"
+    },
+    {
+      "test": "Schema ct_accounts",
+      "status": "pass"
+    },
+    {
+      "test": "Schema ct_workspaces",
+      "status": "pass"
+    },
+    {
+      "test": "Schema ct_options",
+      "status": "pass"
+    },
+    {
+      "test": "Schema ct_events",
+      "status": "pass"
+    },
+    {
+      "test": "Workspace JSON lesbar",
+      "status": "pass"
+    },
+    {
+      "test": "Dateisystem Schreiben Lesen Entfernen",
+      "status": "pass"
+    },
+    {
+      "test": "CREATE InnoDB",
+      "status": "pass"
+    },
+    {
+      "test": "ALTER und INDEX",
+      "status": "pass"
+    },
+    {
+      "test": "CREATE und REFERENCES",
+      "status": "pass"
+    },
+    {
+      "test": "INSERT SELECT UTF-8 und Parameterbindung",
+      "status": "pass"
+    },
+    {
+      "test": "UPDATE",
+      "status": "pass"
+    },
+    {
+      "test": "Fremdschluessel lehnt ungueltigen Elternwert ab",
+      "status": "pass"
+    },
+    {
+      "test": "Transaktion Rollback",
+      "status": "pass"
+    },
+    {
+      "test": "Transaktion Commit",
+      "status": "pass"
+    },
+    {
+      "test": "DELETE",
+      "status": "pass"
+    },
+    {
+      "test": "DROP Testtabelle",
+      "status": "pass"
+    },
+    {
+      "test": "DROP Testtabelle",
+      "status": "pass"
+    }
+  ],
+  "optional_extensions": {
+    "zip": true,
+    "mbstring": true,
+    "curl": true
+  },
+  "summary": {
+    "pass": 29
+  }
+}
