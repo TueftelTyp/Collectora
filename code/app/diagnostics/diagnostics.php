@@ -12,14 +12,16 @@ function ct_diagnostics(PDO $pdo): array {
     $check('App ausserhalb DocumentRoot',fn()=>realpath(dirname(__DIR__))!==realpath($_SERVER['DOCUMENT_ROOT']??'') && !str_starts_with(realpath(dirname(__DIR__)).DIRECTORY_SEPARATOR,realpath($_SERVER['DOCUMENT_ROOT']??'').DIRECTORY_SEPARATOR));
     $check('Konfigurationsordner beschreibbar',fn()=>is_writable(dirname(__DIR__).'/config'));
     $check('Dateiintegritaet',fn()=>ct_integrity()['errors']===[]);
-    $check('Schema-Version',fn()=>(bool)$pdo->query("SELECT COUNT(*) FROM ct_schema_versions WHERE version='0.1.3'")->fetchColumn());
-    $check('PHP >= 8.2',fn()=>PHP_VERSION_ID>=80200);
+    $check('Schema-Version 0.2.0',fn()=>(bool)$pdo->query("SELECT COUNT(*) FROM ct_schema_versions WHERE version='0.2.0'")->fetchColumn());
+    $check('PHP >= 8.3',fn()=>PHP_VERSION_ID>=80300);
     $check('PDO MySQL',fn()=>in_array('mysql',PDO::getAvailableDrivers(),true));
     $check('Datenbankverbindung',fn()=>(int)$pdo->query('SELECT 1')->fetchColumn()===1);
     foreach(['ct_users'=>['id','email','password_hash','failures','locked_until'],'ct_collections'=>['id','user_id','parent_id','name'],'ct_items'=>['id','user_id','collection_id','title','cover','backdrop','description']] as $table=>$columns){
         $check('Schema '.$table,function()use($pdo,$table,$columns){$rows=$pdo->query('SHOW COLUMNS FROM '.$table)->fetchAll(PDO::FETCH_ASSOC);return !array_diff($columns,array_column($rows,'Field'));});
     }
     $check('JSON',fn()=>json_decode(json_encode(['text'=>'Ä😀'],JSON_THROW_ON_ERROR),true,512,JSON_THROW_ON_ERROR)===['text'=>'Ä😀']);
+    foreach(['ct_accounts','ct_workspaces','ct_options','ct_events'] as $table)$check('Schema '.$table,fn()=>$pdo->query('SELECT COUNT(*) FROM '.$table)->fetchColumn()!==false);
+    $check('Workspace JSON lesbar',function()use($pdo){foreach($pdo->query('SELECT payload FROM ct_workspaces') as $r)if(!is_array(json_decode($r['payload'],true,512,JSON_THROW_ON_ERROR)))return false;return true;});
     $report['optional_extensions']=['zip'=>extension_loaded('zip'),'mbstring'=>extension_loaded('mbstring'),'curl'=>extension_loaded('curl')];
     $check('Dateisystem Schreiben Lesen Entfernen',function(){ $file=dirname(__DIR__).'/config/cfg-diag-'.bin2hex(random_bytes(16)).'.php';$h=@fopen($file,'xb');if(!$h)return false;try{$ok=fwrite($h,'<?php exit;')===11; }finally{fclose($h);} $ok=$ok&&file_get_contents($file)==='<?php exit;';return @unlink($file)&&$ok; });
     $prefix='ct_diag_'.bin2hex(random_bytes(8)); $a=$prefix.'_p';$b=$prefix.'_c';$created=[];
