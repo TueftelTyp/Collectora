@@ -4,7 +4,7 @@
 
 [English](#english) · [Deutsch](#deutsch) · [Contents / Inhaltsverzeichnis](#contents)
 
-`1.0.0 Stable` · `PHP 8.3` · `MySQL` · `DE / EN`
+`1.0.0 Stable` · `PHP 8.3` · `MySQL` · `DE / EN` · [MIT](LICENSE)
 
 Collectora helps you keep track of what you own, what you want and who borrowed what. Run it on your own web space, including shared hosting.
 
@@ -21,6 +21,7 @@ Mit Collectora behältst du im Blick, was du besitzt, was dir noch fehlt und wem
 | [Hosting and installation](#en-install) | [Hosting und Installation](#de-installation) |
 | [Updates and maintenance](#en-update) | [Updates und Wartung](#de-wartung) |
 | [Backups and recovery](#en-backup) | [Sicherung und Wiederherstellung](#de-sicherung) |
+| [Third-party components and services](#en-third-party) | [Drittanbieter und Integrationen](#de-drittanbieter) |
 | [Limitations and licensing](#en-license) | [Grenzen und Lizenz](#de-lizenz) |
 
 ---
@@ -81,9 +82,9 @@ A barcode identifies a product. Whether a matching record exists depends on the 
 
 | Release archive | Purpose |
 | --- | --- |
-| `collectora-1.0.0-stable-webspace.zip` | Fresh installation |
-| `collectora-1.0.0-stable-update.zip` | Existing installation. Omits `app/config/` and `app/storage/`. |
-| `collectora-1.0.0-stable-pruefungen.zip` | Documentation, examples and test evidence. Keep this archive off the web server. |
+| `collectora-1.0.0-stable-mit-webspace.zip` | Fresh installation |
+| `collectora-1.0.0-stable-mit-update.zip` | Existing installation. Omits `app/config/` and `app/storage/`. |
+| `collectora-1.0.0-stable-mit-pruefungen.zip` | Documentation, examples and test evidence. Keep this archive off the web server. |
 
 1. Extract the **webspace** archive. Keep `app/` and `public/` side by side.
 2. Point the domain **only** at `public/`. Keep configuration files, keys and backups outside the document root.
@@ -111,12 +112,30 @@ The system panel shows PHP and database versions, required extensions, upload li
 - Optional CLI backups use `php cron.php backup` and require the protected environment variable `COLLECTORA_BACKUP_PASSWORD`.
 - Account recovery is separate from restoring data. Store TOTP recovery codes securely. Emergency administrator recovery requires HTTPS and a temporary server-side recovery key.
 
+<a id="en-third-party"></a>
+### Third-party components and services
+
+| Component or service | Purpose | License or access |
+| --- | --- | --- |
+| [ZXing JS 0.21.3](https://github.com/zxing-js/library) | Bundled barcode decoder for browsers without compatible native scanning | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| [TMDb](https://developer.themoviedb.org/docs/authentication-application) | Film metadata and artwork | REST API with your own token. Separate XPath scraper for film pages. |
+| [Open Library](https://openlibrary.org/developers/api) | Books, ISBN lookup and covers | No key required |
+| [Google Books](https://developers.google.com/books/docs/v1/using) | Book and ISBN search | Optional API key, quotas apply |
+| [Discogs](https://www.discogs.com/developers) | Music releases | Personal access token |
+| [RAWG](https://api.rawg.io/docs/) | Video games | Your own API key |
+
+ZXing ships locally. Its license is included in the installation and update archives at `public/assets/vendor/ZXING-LICENSE.txt`. The other services are contacted on demand. Their terms and the rights of the respective owners apply to metadata and artwork. Some sample images reference Wikimedia Commons and the Steam CDN. Check individual image rights before redistribution.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
 <a id="en-license"></a>
 ### Limitations and licensing
 
 Version 1.0.0 supports individual barcode scans. Batch camera scanning, camera switching, torch control and photo import are planned for 1.1. External services can impose quotas or change their page structure. HTTP 429 indicates a request limit.
 
-**License status:** The project owner has not yet selected a distribution license. The supplied `LICENSE` grants no additional usage or redistribution rights. See `THIRD_PARTY.md` for third-party components and integrations.
+> **A personal request from TueftelTyp** — Please use Collectora for non-commercial purposes only. This request is voluntary. The MIT License permits commercial use, and all rights it grants remain unchanged.
+
+**License** · Copyright © 2026 TueftelTyp. Collectora’s own code and documentation are available under the [MIT License](LICENSE). You may use, modify, distribute and sell them. Include the copyright and permission notices in all copies or substantial portions. The software is provided without warranty. See [third-party notices](THIRD_PARTY.md) for separate terms.
 
 [Back to contents](#contents)
 
@@ -178,9 +197,9 @@ Ein erkannter Barcode identifiziert das Produkt. Ob sich dazu ein Datensatz find
 
 | Release-Archiv | Verwendung |
 | --- | --- |
-| `collectora-1.0.0-stable-webspace.zip` | Neuinstallation |
-| `collectora-1.0.0-stable-update.zip` | Bestehende Installation. Spart `app/config/` und `app/storage/` aus. |
-| `collectora-1.0.0-stable-pruefungen.zip` | Anleitungen, Beispiele und Prüfnachweise. Dieses Archiv bleibt lokal. |
+| `collectora-1.0.0-stable-mit-webspace.zip` | Neuinstallation |
+| `collectora-1.0.0-stable-mit-update.zip` | Bestehende Installation. Spart `app/config/` und `app/storage/` aus. |
+| `collectora-1.0.0-stable-mit-pruefungen.zip` | Anleitungen, Beispiele und Prüfnachweise. Dieses Archiv bleibt lokal. |
 
 1. Entpacke das **Webspace-Archiv**. Die Ordner `app/` und `public/` müssen nebeneinander liegen.
 2. Richte die Domain **ausschließlich auf `public/`**. Konfiguration, Schlüssel und Sicherungen gehören außerhalb des öffentlich erreichbaren Verzeichnisses.
@@ -208,11 +227,29 @@ Die Systemübersicht zeigt PHP- und Datenbankversion, Erweiterungen, Upload-Gren
 - Für optionale automatische Sicherungen per `php cron.php backup` muss die geschützte Umgebungsvariable `COLLECTORA_BACKUP_PASSWORD` gesetzt sein.
 - Bei verlorenem Kontozugang helfen separat verwahrte TOTP-Wiederherstellungscodes. Die Notfallwiederherstellung für Administratoren erfordert HTTPS und einen temporären Schlüssel auf dem Server.
 
+<a id="de-drittanbieter"></a>
+### Drittanbieter und Integrationen
+
+| Komponente oder Dienst | Verwendung | Lizenz oder Zugang |
+| --- | --- | --- |
+| [ZXing JS 0.21.3](https://github.com/zxing-js/library) | Lokale Barcode-Erkennung, wenn der Browser keinen geeigneten Scanner bietet | [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| [TMDb](https://developer.themoviedb.org/docs/authentication-application) | Filmdaten und Cover | REST-API mit eigenem Token. Separater XPath-Scraper für Filmseiten. |
+| [Open Library](https://openlibrary.org/developers/api) | Buchsuche, ISBN und Cover | Kein Schlüssel erforderlich |
+| [Google Books](https://developers.google.com/books/docs/v1/using) | Buchsuche und ISBN | Optionaler API-Schlüssel, Kontingente gelten |
+| [Discogs](https://www.discogs.com/developers) | Musikveröffentlichungen | Persönliches Zugriffstoken |
+| [RAWG](https://api.rawg.io/docs/) | Videospiele | Eigener API-Schlüssel |
+
+ZXing wird lokal mitgeliefert. Der Lizenztext liegt im Webspace- und Update-Archiv unter `public/assets/vendor/ZXING-LICENSE.txt`. Die übrigen Dienste werden bei Bedarf extern aufgerufen. Für ihre Daten und Bilder gelten die jeweiligen Nutzungsbedingungen und Rechte. Einzelne Beispielbilder verweisen auf Wikimedia Commons und das Steam-CDN. Prüfe vor einer Weiterveröffentlichung die Rechte am jeweiligen Bild.
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
 <a id="de-lizenz"></a>
 ### Grenzen und Lizenz
 
 Version 1.0.0 unterstützt das Scannen einzelner Barcodes. Serienaufnahme, Kamerawechsel, Taschenlampe und Fotoimport sind für 1.1 geplant. Externe Dienste können Anfragen begrenzen oder ihre Seitenstruktur ändern. HTTP 429 weist auf ein erreichtes Anfragelimit hin.
 
-**Lizenzstatus:** Der Projektinhaber hat noch keine Freigabelizenz festgelegt. Die mitgelieferte Datei `LICENSE` erteilt keine zusätzlichen Nutzungs- oder Verbreitungsrechte. Angaben zu Drittkomponenten und Integrationen stehen in `THIRD_PARTY.md`.
+> **Eine persönliche Bitte von TueftelTyp** — Ich wünsche mir, dass Collectora ausschließlich nichtkommerziell genutzt wird. Diese Bitte ist freiwillig. Die MIT-Lizenz erlaubt die kommerzielle Nutzung und gilt uneingeschränkt.
+
+**Lizenz** · Copyright © 2026 TueftelTyp. Der eigene Code und die Dokumentation von Collectora stehen unter der [MIT-Lizenz](LICENSE). Du darfst sie nutzen, ändern, verbreiten und verkaufen. Behalte den Urheberrechts- und Erlaubnisvermerk in allen Kopien oder wesentlichen Teilen bei. Die Software wird ohne Gewähr bereitgestellt. Für fremde Inhalte gelten die [Hinweise zu Drittanbietern](THIRD_PARTY.md).
 
 [Zurück zum Inhaltsverzeichnis](#contents)
