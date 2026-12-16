@@ -6,7 +6,7 @@
 
 `1.0.0 Stable` · `PHP 8.3` · `MySQL` · [MIT](LICENSE)
 
-[English](#english)  ·  [Deutsch](#deutsch)  ·  [Releases](https://github.com/TueftelTyp/Collectora/releases)  ·  [Wiki](wiki/Home.md)
+[English](#english)  ·  [Deutsch](#deutsch)  ·  [Releases](https://github.com/TueftelTyp/Collectora/releases)  ·  [Wiki](wiki/Home.md)  ·  [Demo](https://tuefteltyp.github.io/demo/collectora.html)
 
 </div>
 
