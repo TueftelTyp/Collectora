@@ -5,7 +5,8 @@ $publicRoot=realpath(__DIR__.'/../public');
 $documentRoot=realpath($_SERVER['DOCUMENT_ROOT']??'');
 if ($publicRoot===false || $documentRoot!==$publicRoot) {http_response_code(503); exit('Webroot muss auf den Ordner public zeigen. Bitte Hosting-Konfiguration korrigieren.');}
 
-header("Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https: http:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+
+header("Content-Security-Policy: default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self' data: https: http:; font-src 'self' data:; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
 header('X-Content-Type-Options: nosniff'); header('Referrer-Policy: no-referrer'); header('X-Frame-Options: DENY'); header('Cache-Control: no-store');
 $https = !empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off';
 if (!$https && PHP_SAPI !== 'cli-server') { http_response_code(400); exit('Bitte HTTPS verwenden.'); }
@@ -23,7 +24,7 @@ require __DIR__.'/system/system.php';
 require __DIR__.'/domain/security.php';
 require __DIR__.'/domain/migration.php';
 require __DIR__.'/domain/validation.php';
-require __DIR__.'/domain/api.php';
+require __DIR__.'/domain/api.php';require __DIR__.'/domain/guard.php';
 $config=__DIR__.'/config/config.php'; $installed=is_file($config); $error=''; $me=null; $pdo=null;
 // Initial setup is deliberately gated by an FTP-created random secret file.
 if (!$installed && $_SERVER['REQUEST_METHOD']==='POST') {
@@ -52,30 +53,106 @@ if (!$installed && $_SERVER['REQUEST_METHOD']==='POST') {
  } catch(Throwable $ex){$error=$ex instanceof PDOException?'Datenbankfehler. Zugangsdaten, Rechte und leere Datenbank prüfen.':($ex instanceof RuntimeException?$ex->getMessage():'Installation fehlgeschlagen.');} finally { if ($tmp!==null && is_file($tmp)) @unlink($tmp); if (is_resource($lock)) {flock($lock,LOCK_UN);fclose($lock);} }
 }
 if ($installed) {
- try {$pdo=db(require $config);if(!ct_query($pdo,"SELECT 1 FROM ct_schema_versions WHERE version='0.2.0'")->fetchColumn())ct_upgrade($pdo);}catch(Throwable){http_response_code(503);exit('Datenbank nicht erreichbar.');}
+ try {$pdo=db(require $config);if(!ct_query($pdo,"SELECT 1 FROM ct_schema_versions WHERE version='0.2.0'")->fetchColumn())ct_upgrade($pdo);guard_init($pdo);}catch(Throwable){http_response_code(503);exit('Datenbank nicht erreichbar.');}
+ if(isset($_SESSION['challenge']) && $_SESSION['challenge']['until']<=time()){
+     unset($_SESSION['challenge']);
+     $error='Anmeldung abgelaufen. Bitte erneut anmelden.';
+ }
  if(isset($_SESSION['uid'])){try{$s=$pdo->prepare('SELECT u.id,u.email,u.password_hash,a.* FROM ct_users u JOIN ct_accounts a ON a.user_id=u.id WHERE u.id=?');$s->execute([$_SESSION['uid']]);$me=$s->fetch()?:null;if($me&&!hash_equals(ct_epoch($pdo),$_SESSION['auth_epoch']??'')){$me=null;unset($_SESSION['uid']);}if($me&&!empty($me['disabled'])){$me=null;unset($_SESSION['uid']);}if($me&&!hash_equals(hash('sha256',$me['password_hash']),(string)($_SESSION['auth_stamp']??''))){unset($_SESSION['uid'],$_SESSION['auth_stamp']);$me=null;}}catch(Throwable){http_response_code(503);exit('Datenbankabfrage fehlgeschlagen.');}}
+ if($me&&!guard_valid($pdo,(int)$me['id'],true)){unset($_SESSION['uid']);$me=null;}
  if(isset($_GET['api']))ct_api($pdo,$me);
+ if($me && ct_paused() && $me['role']!=='Superadmin'){
+     guard_logout($pdo,$me);
+     $_SESSION=['csrf'=>bin2hex(random_bytes(32))];
+     $me=null;
+     go();
+ }
  if($_SERVER['REQUEST_METHOD']==='POST'){
   csrf();$action=p('action');
   try {
-   if($action==='login'&&!$me){
-    $s=$pdo->prepare('SELECT u.*,a.*, (locked_until > NOW()) AS is_locked FROM ct_users u JOIN ct_accounts a ON a.user_id=u.id WHERE email=?');$s->execute([p('email')]);$u=$s->fetch();
-    if($u && !empty($u['is_locked'])) throw new RuntimeException('Anmeldung vorübergehend gesperrt.');
-    if(!$u||!empty($u['disabled'])||!password_verify(is_string($_POST['password']??null)?$_POST['password']:'',$u['password_hash'])){
-     if($u){$s=$pdo->prepare('UPDATE ct_users SET locked_until=IF(failures>=4,DATE_ADD(NOW(),INTERVAL 15 MINUTE),NULL),failures=IF(failures>=4,0,failures+1) WHERE id=?');$s->execute([$u['id']]);} usleep(300000);throw new RuntimeException('Anmeldung fehlgeschlagen.');}
-    if(!empty($u['totp_secret'])){
-      $pdo->beginTransaction();$account=ct_query($pdo,'SELECT * FROM ct_accounts WHERE user_id=? FOR UPDATE',[$u['id']])->fetch();
-      $step=ct_check_otp($account['totp_secret'],p('otp'),(int)$account['totp_last']);
-      if($step>=0)ct_query($pdo,'UPDATE ct_accounts SET totp_last=? WHERE user_id=?',[$step,$u['id']]);
-      else{$codes=json_decode($account['recovery_codes']??'[]',true);$ix=array_search(hash('sha256',p('otp')),$codes,true);if($ix===false){$pdo->rollBack();ct_query($pdo,'UPDATE ct_users SET failures=failures+1,locked_until=IF(failures>=5,DATE_ADD(NOW(),INTERVAL 15 MINUTE),locked_until) WHERE id=?',[$u['id']]);throw new RuntimeException('Anmeldung fehlgeschlagen.');}unset($codes[$ix]);ct_query($pdo,'UPDATE ct_accounts SET recovery_codes=? WHERE user_id=?',[ct_json(array_values($codes)),$u['id']]);}
+   if(!$me && $action==='cancel'){
+      unset($_SESSION['challenge']);
+      go();
+   }
+   if(!$me && in_array($action,['login','verify'],true)){
+      $limits=guard_policy($pdo);
+      $max=$limits['attempts'];
+      $minutes=$limits['minutes'];
+      $verify=$action==='verify';
+      if(!$verify)unset($_SESSION['challenge']);
+      guard_rate($pdo,$verify?'verify':'login',$max*5,$minutes*60);
+      $pending=$_SESSION['challenge']??null;
+      if($verify && !$pending)throw new RuntimeException('Anmeldung abgelaufen. Bitte erneut anmelden.');
+      $pdo->beginTransaction();
+      $where=$verify?'u.id=?':'u.email=?';
+      $u=ct_query($pdo,"SELECT u.*,a.*, (locked_until > NOW()) AS is_locked FROM ct_users u JOIN ct_accounts a ON a.user_id=u.id WHERE $where FOR UPDATE",
+          [$verify?$pending['id']:p('email')])->fetch();
+      if(!$u || $u['is_locked'] || $u['disabled']){
+          $pdo->rollBack();
+          // Match the work of checking credentials even when the account is unavailable.
+          if(!$verify){
+              password_verify(is_string($_POST['password']??null)?$_POST['password']:'','$2y$10$MqtuuI58e8UnNBppQ932Qu.Ph5ajL5QgReCG69cdx71/jW6CVL/pG');
+              usleep(300000);
+          }
+          unset($_SESSION['challenge']);
+          throw new RuntimeException('Anmeldung fehlgeschlagen.');
+      }
+      $epoch=ct_epoch($pdo);
+      $stamp=hash('sha256',ct_json([$u['password_hash'],$u['totp_secret'],$epoch]));
+      if(!$verify){
+          if(!password_verify(is_string($_POST['password']??null)?$_POST['password']:'',$u['password_hash'])){
+              $pdo->rollBack();
+              guard_failure($pdo,$u['id'],$max,$minutes);
+              usleep(300000);
+              throw new RuntimeException('Anmeldung fehlgeschlagen.');
+          }
+          if(ct_paused() && $u['role']!=='Superadmin')throw new RuntimeException('Wartung aktiv. Bitte später erneut versuchen.');
+          if(!empty($u['totp_secret'])){
+              $pdo->commit();
+              if(!session_regenerate_id(true))throw new RuntimeException('Sitzung konnte nicht gestartet werden.');
+              $_SESSION=['csrf'=>bin2hex(random_bytes(32)),'challenge'=>[
+                  'id'=>$u['id'],'stamp'=>$stamp,'until'=>time()+300,'tries'=>0
+              ]];
+              go();
+          }
+      }else{
+          if(empty($u['totp_secret']) || $pending['until']<=time() || !hash_equals($pending['stamp'],$stamp)){
+              unset($_SESSION['challenge']);
+              throw new RuntimeException('Anmeldung abgelaufen. Bitte erneut anmelden.');
+          }
+          $code=p('otp');
+          $step=ct_check_otp($u['totp_secret'],$code,(int)$u['totp_last']);
+          if($step>=0){
+              ct_query($pdo,'UPDATE ct_accounts SET totp_last=? WHERE user_id=?',[$step,$u['id']]);
+          }else{
+              $codes=json_decode($u['recovery_codes']??'[]',true);
+              $ix=array_search(hash('sha256',$code),$codes,true);
+              if($ix===false){
+                  $pdo->rollBack();
+                  guard_failure($pdo,$u['id'],$max,$minutes);
+                  if(++$_SESSION['challenge']['tries']>=min(5,$max)){
+                      unset($_SESSION['challenge']);
+                      throw new RuntimeException('Zu viele Versuche. Bitte später erneut anmelden.');
+                  }
+                  throw new RuntimeException('Code ungültig oder bereits verwendet.');
+              }
+              unset($codes[$ix]);
+              ct_query($pdo,'UPDATE ct_accounts SET recovery_codes=? WHERE user_id=?',[ct_json(array_values($codes)),$u['id']]);
+          }
+      }
+      if(ct_paused() && $u['role']!=='Superadmin')throw new RuntimeException('Wartung aktiv.');
+      ct_query($pdo,'UPDATE ct_users SET failures=0,locked_until=NULL WHERE id=?',[$u['id']]);
+      if(!session_regenerate_id(true))throw new RuntimeException('Sitzung konnte nicht gestartet werden.');
+      unset($_SESSION['challenge']);
+      guard_start($pdo,(int)$u['id']);
       $pdo->commit();
-    }
-    $pdo->prepare('UPDATE ct_users SET failures=0,locked_until=NULL WHERE id=?')->execute([$u['id']]);session_regenerate_id(true);$_SESSION['uid']=$u['id'];$_SESSION['auth_stamp']=hash('sha256',$u['password_hash']);$_SESSION['auth_epoch']=ct_epoch($pdo);$_SESSION['csrf']=bin2hex(random_bytes(32));go();
+      $_SESSION=['csrf'=>bin2hex(random_bytes(32)),'uid'=>$u['id'],'auth_stamp'=>hash('sha256',$u['password_hash']),'auth_epoch'=>$epoch];
+      go();
    }
    if(!$me)throw new RuntimeException('Bitte anmelden.');
-   if($action==='logout'){$_SESSION=[];session_destroy();go();}
+   if($action==='logout'){guard_logout($pdo,$me);$_SESSION=[];session_destroy();go();}
    throw new RuntimeException('Unbekannte Aktion.');
-  }catch(Throwable $ex){$error=$ex instanceof PDOException?'Datenbankoperation fehlgeschlagen.':($ex instanceof RuntimeException?$ex->getMessage():'Aktion fehlgeschlagen.');}
+  }catch(Throwable $ex){if($pdo->inTransaction())$pdo->rollBack();$error=$ex instanceof PDOException?'Datenbankoperation fehlgeschlagen.':($ex instanceof RuntimeException?$ex->getMessage():'Aktion fehlgeschlagen.');}
  }
 }
 
@@ -86,5 +163,6 @@ if($me){
   $heroes=array_values(array_filter($boot['state']['items'],fn($i)=>empty($i['wish'])));$pool=array_values(array_filter($heroes,fn($i)=>$i['id']!==($_SESSION['hero_id']??null)));if(!$pool)$pool=$heroes;$boot['heroId']=$pool?$pool[random_int(0,count($pool)-1)]['id']:null;$_SESSION['hero_id']=$boot['heroId'];
   require_once __DIR__.'/domain/presentation.php';$boot['presentation']=ct_presentation($pdo);
   $html=file_get_contents(__DIR__.'/Views/application.html');
-  echo str_replace('/*COLLECTORA_BOOT*/', 'window.CT_BOOT='.json_encode($boot,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR).';',$html);
-}else require __DIR__.'/Views/page.php';
+  echo str_replace('/*COLLECTORA_BOOT*/', json_encode($boot,JSON_HEX_TAG|JSON_HEX_AMP|JSON_HEX_APOS|JSON_HEX_QUOT|JSON_THROW_ON_ERROR),$html);
+}elseif($installed)require __DIR__.'/Views/welcome.php';
+else require __DIR__.'/Views/page.php';
