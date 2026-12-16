@@ -6,7 +6,7 @@ function ct_integrity(): array {
     $result=['version'=>ct_version(),'checked'=>0,'errors'=>[]];
     $bytes=@file_get_contents($manifest);
     $signature=base64_decode((string)@file_get_contents($root.'/SHA256SUMS.sig'),true);
-    if(!function_exists('sodium_crypto_sign_verify_detached')||!$bytes||strlen((string)$signature)!==64||!sodium_crypto_sign_verify_detached($signature,$bytes,base64_decode('yb3FesKxt8Tl+BYl5DrAdKfCbb5W+gN3k4SEC/yaKqM='))){
+    if(!function_exists('sodium_crypto_sign_verify_detached')||!$bytes||strlen((string)$signature)!==64||!sodium_crypto_sign_verify_detached($signature,$bytes,base64_decode('kHwn7wyThVbaGnFRxSD5LzEZy5oCrqLvcvvM7nuYeKw='))){
         $result['errors'][]='Manifestsignatur ungültig oder PHP sodium fehlt.';return $result;
     }
     $lines=preg_split('/\r?\n/',trim($bytes)); // FILE_IGNORE_NEW_LINES|FILE_SKIP_EMPTY_LINES);
