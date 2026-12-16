@@ -11,7 +11,7 @@
 
 | ZIP | English | Deutsch |
 | --- | --- | --- |
-| `*-webspace.zip` | First installation | Erstinstallation |
+| `*.zip` | First installation | Erstinstallation |
 | `*-update.zip` | Upgrade an existing installation | Bestehende Installation aktualisieren |
 | `*-pruefungen.zip` | Documentation, examples and tests. Keep offline. | Anleitungen, Beispiele und Tests. Nicht hochladen. |
 
