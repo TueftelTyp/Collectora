@@ -1,4 +1,4 @@
-[Wiki](https://github.com/TueftelTyp/Collectora/wiki) · [Deutsch](https://github.com/TueftelTyp/Collectora/wiki/Installation-DE) · [Releases](https://github.com/TueftelTyp/Collectora/releases)
+[Wiki](./Home.md) · [Deutsch](./Installation-DE.md) · [Releases](https://github.com/TueftelTyp/Collectora/releases)
 
 # Install Collectora
 

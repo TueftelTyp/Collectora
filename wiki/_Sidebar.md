@@ -1,10 +1,10 @@
-**[Collectora Wiki](https://github.com/TueftelTyp/Collectora/wiki)**
+**[Collectora Wiki](./Home.md)**
 
 - **Deutsch**
-  - [Installation](https://github.com/TueftelTyp/Collectora/wiki/Installation-DE)
-  - [Updates](https://github.com/TueftelTyp/Collectora/wiki/Updates-DE)
+  - [Installation](./Installation-DE.md)
+  - [Updates](./Updates-DE.md)
 - **English**
-  - [Installation](https://github.com/TueftelTyp/Collectora/wiki/Installation-EN)
-  - [Updates](https://github.com/TueftelTyp/Collectora/wiki/Updates-EN)
+  - [Installation](./Installation-EN.md)
+  - [Updates](./Updates-EN.md)
 
 [Releases](https://github.com/TueftelTyp/Collectora/releases)

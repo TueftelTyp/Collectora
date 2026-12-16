@@ -6,7 +6,7 @@
 
 `1.0.0 Stable` · `PHP 8.3` · `MySQL` · [MIT](LICENSE)
 
-[English](#english)  ·  [Deutsch](#deutsch)  ·  [Releases](https://github.com/TueftelTyp/Collectora/releases)  ·  [Wiki](https://github.com/TueftelTyp/Collectora/wiki)
+[English](#english)  ·  [Deutsch](#deutsch)  ·  [Releases](https://github.com/TueftelTyp/Collectora/releases)  ·  [Wiki](wiki/Home.md)
 
 </div>
 
@@ -30,7 +30,7 @@ Catalog your films, books, records, games and more on your own web space. See wh
 
 Separate user workspaces, role-based permissions, optional TOTP, session controls and encrypted system backups. Personal exports are unencrypted.
 
-[Install Collectora →](https://github.com/TueftelTyp/Collectora/wiki/Installation-EN) · [Update an installation →](https://github.com/TueftelTyp/Collectora/wiki/Updates-EN)
+[Install Collectora →](wiki/Installation-EN.md) · [Update an installation →](wiki/Updates-EN.md)
 
 ---
 
@@ -52,7 +52,7 @@ Verwalte Filme, Bücher, Schallplatten, Spiele und mehr auf deinem eigenen Websp
 
 Getrennte Benutzerbereiche, Rollenrechte, optionale Zwei-Faktor-Anmeldung per TOTP, Sitzungsverwaltung und verschlüsselte Systemsicherungen. Persönliche Exporte sind unverschlüsselt.
 
-[Collectora installieren →](https://github.com/TueftelTyp/Collectora/wiki/Installation-DE) · [Installation aktualisieren →](https://github.com/TueftelTyp/Collectora/wiki/Updates-DE)
+[Collectora installieren →](wiki/Installation-DE.md) · [Installation aktualisieren →](wiki/Updates-DE.md)
 
 ---
 

@@ -4,8 +4,8 @@
 
 | English | Deutsch |
 | --- | --- |
-| [Fresh installation](https://github.com/TueftelTyp/Collectora/wiki/Installation-EN) | [Neuinstallation](https://github.com/TueftelTyp/Collectora/wiki/Installation-DE) |
-| [Updates and rollback](https://github.com/TueftelTyp/Collectora/wiki/Updates-EN) | [Updates und Rückkehr zur vorherigen Version](https://github.com/TueftelTyp/Collectora/wiki/Updates-DE) |
+| [Fresh installation](./Installation-EN.md) | [Neuinstallation](./Installation-DE.md) |
+| [Updates and rollback](./Updates-EN.md) | [Updates und Rückkehr zur vorherigen Version](./Updates-DE.md) |
 
 ### Which archive do I need? · Welches Archiv brauche ich?
 

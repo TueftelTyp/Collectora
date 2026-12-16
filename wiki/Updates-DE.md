@@ -1,4 +1,4 @@
-[Wiki](https://github.com/TueftelTyp/Collectora/wiki) · [English](https://github.com/TueftelTyp/Collectora/wiki/Updates-EN) · [Releases](https://github.com/TueftelTyp/Collectora/releases)
+[Wiki](./Home.md) · [English](./Updates-EN.md) · [Releases](https://github.com/TueftelTyp/Collectora/releases)
 
 # Collectora aktualisieren
 
